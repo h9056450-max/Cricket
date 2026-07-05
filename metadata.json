@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Cricket Live Scoring System",
+  "description": "A professional cricket match live scoring system featuring automatic Player of the Match calculations, full undo-last-ball capabilities, detailed live innings card ledgers, and secure firebase session flows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

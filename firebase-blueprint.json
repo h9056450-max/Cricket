@@ -1,0 +1,148 @@
+{
+  "entities": {
+    "systemConfig": {
+      "title": "System Configuration",
+      "description": "Stores system configuration, such as the master password.",
+      "type": "object",
+      "properties": {
+        "masterPassword": {
+          "type": "string",
+          "description": "The current master password for system authentication."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the password was last updated."
+        }
+      },
+      "required": ["masterPassword", "updatedAt"]
+    },
+    "verificationCodes": {
+      "title": "Verification Codes",
+      "description": "Stores OTP verification codes used for password reset.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "The email address the code was sent to."
+        },
+        "code": {
+          "type": "string",
+          "description": "The 4-digit verification code."
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the code expires."
+        },
+        "isUsed": {
+          "type": "boolean",
+          "description": "Whether this code has already been used."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the code was created."
+        }
+      },
+      "required": ["email", "code", "expiresAt", "isUsed", "createdAt"]
+    },
+    "userProfile": {
+      "title": "User Profile",
+      "description": "Stores user details registered via signup.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The Firebase Authentication UID."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "The user's full name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's registered email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The registration timestamp."
+        }
+      },
+      "required": ["userId", "fullName", "email", "createdAt"]
+    },
+    "cricketMatch": {
+      "title": "Cricket Match",
+      "description": "Stores a single match state and ball-by-ball scores.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The match unique ID."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who owns/created this match."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["setup", "live", "completed"],
+          "description": "Current status of the match."
+        },
+        "currentInningsIndex": {
+          "type": "number",
+          "description": "1 or 2 depending on current innings."
+        },
+        "winner": {
+          "type": "string",
+          "description": "The team name that won."
+        },
+        "marginOfVictory": {
+          "type": "string",
+          "description": "The margin description."
+        },
+        "playerOfTheMatch": {
+          "type": "string",
+          "description": "The player of the match."
+        },
+        "settings": {
+          "type": "object",
+          "description": "Match settings including teams and players."
+        },
+        "innings1": {
+          "type": "object",
+          "description": "First innings detailed scorecard and balls."
+        },
+        "innings2": {
+          "type": "object",
+          "description": "Second innings detailed scorecard and balls."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last updated timestamp."
+        }
+      },
+      "required": ["id", "userId", "status", "currentInningsIndex", "settings", "innings1", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/system_config/{docId}": {
+      "schema": "systemConfig",
+      "description": "Collection storing master credentials and system configuration."
+    },
+    "/verification_codes/{codeId}": {
+      "schema": "verificationCodes",
+      "description": "Collection storing temporary OTP codes for validation."
+    },
+    "/users/{userId}": {
+      "schema": "userProfile",
+      "description": "Collection storing user profiles."
+    },
+    "/matches/{matchId}": {
+      "schema": "cricketMatch",
+      "description": "Collection storing all scored matches owned by authenticated users."
+    }
+  }
+}

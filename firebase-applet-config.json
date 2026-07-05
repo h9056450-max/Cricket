@@ -1,0 +1,10 @@
+{
+  "projectId": "cricket-live-scoring",
+  "appId": "1:941721305425:web:0a7660a6052efe5a619370",
+  "apiKey": "AIzaSyAO4i3njxaNURLjXNQi2PRbxaG5WE88POU",
+  "authDomain": "cricket-live-scoring.firebaseapp.com",
+  "firestoreDatabaseId":"ai-studio-cricketlivescori-2d155967-a6a6-450e-87ae-c94e938b3b9a" ,
+  "storageBucket": "cricket-live-scoring.firebasestorage.app",
+  "messagingSenderId":  "941721305425",
+  "measurementId": ""
+}
